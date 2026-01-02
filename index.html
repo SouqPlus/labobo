@@ -2,345 +2,344 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>لابوبو | Labubu World</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Baloo Bhaijaan 2 (Cute Arabic Font) -->
+    <!-- Google Fonts: Baloo Bhaijaan 2 -->
     <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
     <style>
         body {
             font-family: 'Baloo Bhaijaan 2', cursive;
-            background-color: #fff0f5; /* Lavender Blush */
+            background: linear-gradient(135deg, #fff5f8 0%, #ffe4ec 100%);
+            min-height: 100vh;
             overflow-x: hidden;
-            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="%23ff69b4"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>'), auto;
+            width: 100%;
+            position: relative;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
         }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 12px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #fff0f5;
-        }
-        ::-webkit-scrollbar-thumb {
-            background-color: #f687b3;
-            border-radius: 20px;
-            border: 3px solid #fff0f5;
-        }
-
-        /* Floating Hearts Animation Background */
-        .heart-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
+        /* تحسين وضوح الصور ومنع التغبيش */
+        img {
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
+            object-fit: cover;
             width: 100%;
             height: 100%;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* تأثير القلوب عند الضغط */
+        .click-heart {
+            position: absolute;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 32px;
+            animation: heartPop 0.8s ease-out forwards;
+            user-select: none;
+        }
+
+        @keyframes heartPop {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+            100% { transform: translate(-50%, -180%) scale(1.8) rotate(20deg); opacity: 0; }
+        }
+
+        /* خلفية القلوب والنجوم المتطايرة */
+        .heart-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
             pointer-events: none;
             z-index: 0;
-            overflow: hidden;
         }
-        .heart-particle {
+        .particle {
             position: absolute;
             bottom: -20px;
-            animation: floatUp 15s linear infinite;
-            opacity: 0.6;
-            color: #ffb7b2;
+            animation: floatUp 10s linear infinite;
+            opacity: 0.5;
         }
         @keyframes floatUp {
             0% { transform: translateY(0) rotate(0deg); opacity: 0; }
             10% { opacity: 0.8; }
-            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
         }
 
-        /* Click Heart Animation */
-        .click-heart {
-            position: absolute;
-            pointer-events: none;
-            animation: popUp 1s ease-out forwards;
-            font-size: 24px;
-            color: #ed64a6;
-            z-index: 9999;
+        /* حركة الويجل اللطيفة */
+        .wiggle {
+            transition: transform 0.3s ease;
         }
-        @keyframes popUp {
-            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
-            100% { transform: translate(-50%, -150%) scale(1.5); opacity: 0; }
+        .wiggle:active, .wiggle:hover {
+            animation: wiggleAnim 0.5s ease-in-out infinite;
+        }
+        @keyframes wiggleAnim {
+            0%, 100% { transform: rotate(-3deg) scale(1.02); }
+            50% { transform: rotate(3deg) scale(1.02); }
         }
 
-        /* Wiggle Animation for Labubu images */
-        .wiggle:hover {
-            animation: wiggle 1s ease-in-out infinite;
-        }
-        @keyframes wiggle {
-            0%, 100% { transform: rotate(-3deg); }
-            50% { transform: rotate(3deg); }
-        }
-
-        /* Marquee Text */
-        .marquee-container {
+        /* إطار الصور الكيوت المطور */
+        .cute-border {
+            border: 3px dashed #f472b6;
+            border-radius: 24px;
+            padding: 6px;
+            background: white;
             overflow: hidden;
-            white-space: nowrap;
-        }
-        .marquee-content {
-            display: inline-block;
-            animation: scroll 20s linear infinite;
-        }
-        @keyframes scroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(50%); } /* Since RTL, translate works differently, adjusting logic in JS/CSS mix usually better but simplified here */
-        }
-        
-        /* Fix for RTL Marquee animation direction */
-        [dir="rtl"] .marquee-content {
-            animation: scrollRTL 20s linear infinite;
-        }
-        @keyframes scrollRTL {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(50%); }
-        }
-
-        .labubu-card {
+            display: flex;
+            aspect-ratio: 1 / 1.1;
+            box-shadow: 0 8px 20px rgba(244, 114, 182, 0.15);
             transition: all 0.3s ease;
         }
-        .labubu-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 25px -5px rgba(236, 72, 153, 0.3), 0 10px 10px -5px rgba(236, 72, 153, 0.2);
+        
+        .cute-border:hover {
+            border-style: solid;
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(244, 114, 182, 0.25);
+        }
+
+        .marquee-container {
+            background: linear-gradient(90deg, #f472b6, #ec4899);
+            box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: scrollText 20s linear infinite;
+        }
+        @keyframes scrollText {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(100%); }
+        }
+
+        .pulse-soft {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        /* تأثير الظهور التدريجي عند التمرير */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* لمسة جمالية للبطاقات */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.5);
         }
     </style>
 </head>
-<body class="text-gray-800 relative">
+<body class="text-gray-800">
 
-    <!-- Background Hearts -->
-    <div class="heart-bg" id="heartBg"></div>
+    <div class="main-wrapper" id="mainWrapper">
+        <div class="heart-bg" id="heartBg"></div>
 
-    <!-- Navigation -->
-    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md shadow-sm border-b-4 border-pink-200">
-        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
-            <div class="text-3xl font-bold text-pink-500 flex items-center gap-2">
-                <span>💖</span> لابوبو
+        <!-- Navigation -->
+        <nav class="sticky top-0 z-50 bg-white/70 backdrop-blur-lg shadow-sm border-b-2 border-pink-100">
+            <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+                <div class="text-2xl font-black text-pink-500 flex items-center gap-2 pulse-soft tracking-wider">
+                    <span class="text-3xl">🎀</span> لابوبو
+                </div>
+                <button onclick="showHamsLove()" class="bg-gradient-to-r from-pink-400 to-pink-600 text-white px-6 py-2 rounded-2xl font-bold shadow-lg active:scale-90 transition-all text-xs sm:text-sm border-b-4 border-pink-700">
+                    أحب لابوبو!
+                </button>
             </div>
-            <button onclick="showAlert()" class="bg-pink-400 hover:bg-pink-500 text-white px-6 py-2 rounded-full font-bold transition transform hover:scale-105 shadow-lg">
-                أحب لابوبو!
-            </button>
-        </div>
-    </nav>
+        </nav>
 
-    <!-- Hero Section -->
-    <header class="relative pt-16 pb-20 px-4 text-center">
-        <div class="bg-pink-100 absolute top-10 left-1/2 transform -translate-x-1/2 w-64 h-64 rounded-full filter blur-3xl opacity-50 -z-10"></div>
-        
-        <h1 class="text-6xl md:text-8xl font-extrabold text-pink-500 drop-shadow-lg mb-4 animate-bounce">
-            عالم لابوبو
-        </h1>
-        <p class="text-2xl text-pink-400 font-semibold mb-8">ألطف وحش في العالم! 💕</p>
-        
-        <!-- Main Hero Image (Placeholder) -->
-        <div class="relative w-64 h-64 mx-auto mb-8 group cursor-pointer">
-            <div class="absolute inset-0 bg-pink-300 rounded-full animate-ping opacity-20"></div>
-            <img src="https://placehold.co/400x400/ffb6c1/ffffff?text=Labubu+Cute" 
-                 alt="Labubu Main" 
-                 class="relative w-full h-full object-cover rounded-full border-8 border-white shadow-2xl transform transition group-hover:rotate-6 group-hover:scale-110">
-            <div class="absolute -bottom-4 right-0 text-4xl animate-bounce">✨</div>
-            <div class="absolute -top-4 left-0 text-4xl animate-bounce" style="animation-delay: 0.5s">💖</div>
-        </div>
-    </header>
+        <!-- Hero Section -->
+        <header class="relative pt-12 pb-10 px-4 text-center overflow-hidden">
+            <div class="inline-block relative mb-6">
+                <div class="absolute -top-6 -right-6 text-5xl animate-bounce drop-shadow-lg">👑</div>
+                <div class="absolute -bottom-4 -left-6 text-4xl animate-pulse">✨</div>
+                <div class="cute-border shadow-2xl w-44 h-44 mx-auto transform rotate-3 hover:rotate-0 transition-transform">
+                    <img src="https://i.postimg.cc/PLzV7q4F/labubu.jpg" 
+                         alt="" 
+                         class="rounded-[18px]">
+                </div>
+            </div>
+            <h1 class="text-5xl font-black text-pink-500 mb-2 drop-shadow-sm">عالم لابوبو</h1>
+            <p class="text-lg text-pink-400 font-semibold mb-6 px-4">مملكة الوحوش الأكثر لطافة في العالم 🐻💕</p>
+        </header>
 
-    <!-- Infinite Marquee -->
-    <div class="bg-pink-500 text-white py-3 overflow-hidden border-y-4 border-pink-300 transform -rotate-1 mb-12">
-        <div class="marquee-container">
-            <div class="marquee-content text-2xl font-bold">
-                لابوبو كيوت 🐻 LABUBU 💖 ألطف شيء 🌸 CUTE 🍬 لابوبو يحبكم 🎀 LABUBU 🐻 كيوت مرراا 💖 LABUBU 🌸 CUTE 🍬
-                لابوبو كيوت 🐻 LABUBU 💖 ألطف شيء 🌸 CUTE 🍬 لابوبو يحبكم 🎀 LABUBU 🐻 كيوت مرراا 💖 LABUBU 🌸 CUTE 🍬
+        <!-- Marquee -->
+        <div class="marquee-container text-white py-3 overflow-hidden mb-10 transform -rotate-1">
+            <div class="whitespace-nowrap">
+                <div class="marquee-content text-lg font-bold">
+                     🌸 لابوبو يحب همس 💖 عنده 9 أسنان حادة لكنه ألطف وحش 🦷✨ LABUBU IS SO CUTE 🐻🎀 يا جمال لابوبو 🍭 🌸 لابوبو يحب همس 💖 عنده 9 أسنان حادة لكنه ألطف وحش 🦷✨ LABUBU IS SO CUTE 🐻🎀 يا جمال لابوبو 🍭
+                </div>
             </div>
         </div>
+
+        <!-- Facts Section -->
+        <section class="container mx-auto px-4 mb-14 reveal">
+            <div class="glass-card p-8 rounded-[40px] border-4 border-white shadow-xl relative overflow-hidden">
+                <div class="absolute -top-4 -left-4 p-2 opacity-10 text-8xl">🎀</div>
+                <div class="absolute bottom-0 right-0 p-2 opacity-10 text-8xl rotate-12">🦷</div>
+                
+                <h2 class="text-2xl font-black text-pink-600 mb-6 flex items-center gap-3">
+                    <span class="bg-pink-200 p-2 rounded-full">💡</span> حقائق عن لابوبو
+                </h2>
+                
+                <div class="grid gap-4">
+                    <div class="flex items-start gap-4 bg-white/50 p-4 rounded-2xl border-2 border-pink-50 shadow-sm">
+                        <span class="text-2xl">🦷</span>
+                        <p class="text-gray-700 leading-relaxed">لابوبو يتميز بوجود <strong class="text-pink-500 text-xl mx-1">9 أسنان</strong> بارزة تجعله يبتسم بشكل مضحك ولطيف في آن واحد!</p>
+                    </div>
+                    <div class="flex items-start gap-4 bg-white/50 p-4 rounded-2xl border-2 border-pink-50 shadow-sm">
+                        <span class="text-2xl">☁️</span>
+                        <p class="text-gray-700 leading-relaxed">على الرغم من أسنانه الحادة، إلا أنه يمتلك <strong class="text-pink-500">شخصية بريئة</strong> جداً ويحب مساعدة الجميع.</p>
+                    </div>
+                    <div class="flex items-start gap-4 bg-white/50 p-4 rounded-2xl border-2 border-pink-50 shadow-sm">
+                        <span class="text-2xl">👂</span>
+                        <p class="text-gray-700 leading-relaxed">أذناه الطويلتان والمخملية هي أكثر ما يميزه ويجعله يشبه الأرنب الوحش الكيوت.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery -->
+        <section class="container mx-auto px-4 mb-16 reveal">
+            <div class="flex items-center justify-center gap-4 mb-8">
+                <div class="h-1 w-12 bg-pink-300 rounded-full"></div>
+                <h2 class="text-3xl font-black text-pink-600">معرض الجمال</h2>
+                <div class="h-1 w-12 bg-pink-300 rounded-full"></div>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4 sm:gap-6">
+                <!-- Card 1 -->
+                <div class="cute-border wiggle shadow-lg group">
+                    <img src="https://i.postimg.cc/PLzV7q4F/labubu.jpg" class="rounded-[15px] group-hover:scale-110" alt="">
+                </div>
+                <!-- Card 2 -->
+                <div class="cute-border wiggle shadow-lg group">
+                    <img src="https://i.postimg.cc/xJfpVSx6/labubu.jpg" class="rounded-[15px] group-hover:scale-110" alt="">
+                </div>
+                <!-- Card 3 -->
+                <div class="cute-border wiggle shadow-lg group">
+                    <img src="https://i.postimg.cc/0MkX1qWL/LOL.jpg" class="rounded-[15px] group-hover:scale-110" alt="">
+                </div>
+                <!-- Card 4 -->
+                <div class="cute-border wiggle shadow-lg group">
+                    <img src="https://i.postimg.cc/LY9QFMCb/tnzyl-(2).jpg" class="rounded-[15px] group-hover:scale-110" alt="">
+                </div>
+                <!-- Card 5 -->
+                <div class="cute-border wiggle shadow-lg group">
+                    <img src="https://i.postimg.cc/yg1pCzQr/tnzyl-(3).jpg" class="rounded-[15px] group-hover:scale-110" alt="">
+                </div>
+                <!-- Card 6 -->
+                <div class="cute-border wiggle shadow-lg group">
+                    <img src="https://i.postimg.cc/7GHtryst/tnzyl-(4).jpg" class="rounded-[15px] group-hover:scale-110" alt="">
+                </div>
+            </div>
+        </section>
+
+        <!-- Decorative Divider -->
+        <div class="flex justify-center gap-2 mb-10 animate-bounce">
+            <span class="text-pink-300 text-2xl">🌸</span>
+            <span class="text-pink-400 text-2xl">🌸</span>
+            <span class="text-pink-300 text-2xl">🌸</span>
+        </div>
+
+        <!-- Footer -->
+        <footer class="bg-gradient-to-b from-pink-400 to-pink-600 text-white py-12 text-center rounded-t-[50px] shadow-2xl relative">
+            <div class="absolute top-4 left-1/2 -translate-x-1/2 text-4xl opacity-50">✨</div>
+            <div class="text-4xl mb-4">💖 🐻 💖</div>
+            <p class="font-black text-xl mb-2 tracking-wide">أجمل موقع لمحبي لابوبو</p>
+            <p class="text-pink-100 text-sm opacity-80">صنع بكل حب لعالم لابوبو السحري 2024</p>
+        </footer>
     </div>
 
-    <!-- Gallery Section -->
-    <section class="container mx-auto px-4 mb-20">
-        <h2 class="text-4xl font-bold text-center text-pink-600 mb-12 flex justify-center items-center gap-3">
-            <span class="text-3xl">🌸</span> معرض صور لابوبو <span class="text-3xl">🌸</span>
-        </h2>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-            <!-- Card 1 -->
-            <div class="labubu-card bg-white p-4 rounded-3xl border-2 border-pink-100">
-                <div class="relative overflow-hidden rounded-2xl h-64 mb-4">
-                    <img src="https://placehold.co/400x500/fbcfe8/be185d?text=Labubu+1" alt="Labubu" class="w-full h-full object-cover wiggle">
-                    <div class="absolute top-2 right-2 bg-white/80 px-3 py-1 rounded-full text-pink-500 text-sm font-bold">#كيوت</div>
-                </div>
-                <div class="text-center">
-                    <h3 class="text-xl font-bold text-pink-500">لابوبو السعيد</h3>
-                    <p class="text-gray-400">مليء بالفرح!</p>
-                </div>
-            </div>
-
-            <!-- Card 2 -->
-            <div class="labubu-card bg-white p-4 rounded-3xl border-2 border-pink-100 transform md:-translate-y-6">
-                <div class="relative overflow-hidden rounded-2xl h-64 mb-4">
-                    <img src="https://placehold.co/400x500/fce7f3/db2777?text=Labubu+2" alt="Labubu" class="w-full h-full object-cover wiggle">
-                    <div class="absolute top-2 right-2 bg-white/80 px-3 py-1 rounded-full text-pink-500 text-sm font-bold">#حب</div>
-                </div>
-                <div class="text-center">
-                    <h3 class="text-xl font-bold text-pink-500">لابوبو الخجول</h3>
-                    <p class="text-gray-400">يا قلبي عليه!</p>
-                </div>
-            </div>
-
-            <!-- Card 3 -->
-            <div class="labubu-card bg-white p-4 rounded-3xl border-2 border-pink-100">
-                <div class="relative overflow-hidden rounded-2xl h-64 mb-4">
-                    <img src="https://placehold.co/400x500/fdf2f8/be185d?text=Labubu+3" alt="Labubu" class="w-full h-full object-cover wiggle">
-                    <div class="absolute top-2 right-2 bg-white/80 px-3 py-1 rounded-full text-pink-500 text-sm font-bold">#جمال</div>
-                </div>
-                <div class="text-center">
-                    <h3 class="text-xl font-bold text-pink-500">لابوبو المغامر</h3>
-                    <p class="text-gray-400">جاهز للعب</p>
-                </div>
-            </div>
-             <!-- Card 4 -->
-             <div class="labubu-card bg-white p-4 rounded-3xl border-2 border-pink-100">
-                <div class="relative overflow-hidden rounded-2xl h-64 mb-4">
-                    <img src="https://placehold.co/400x500/fad0c4/ff9a9e?text=Labubu+4" alt="Labubu" class="w-full h-full object-cover wiggle">
-                    <div class="absolute top-2 right-2 bg-white/80 px-3 py-1 rounded-full text-pink-500 text-sm font-bold">#أنيق</div>
-                </div>
-                <div class="text-center">
-                    <h3 class="text-xl font-bold text-pink-500">لابوبو الأنيق</h3>
-                    <p class="text-gray-400">ستايل رائع</p>
-                </div>
-            </div>
-
-            <!-- Card 5 -->
-            <div class="labubu-card bg-white p-4 rounded-3xl border-2 border-pink-100 transform md:-translate-y-6">
-                <div class="relative overflow-hidden rounded-2xl h-64 mb-4">
-                    <img src="https://placehold.co/400x500/ff9a9e/fad0c4?text=Labubu+5" alt="Labubu" class="w-full h-full object-cover wiggle">
-                    <div class="absolute top-2 right-2 bg-white/80 px-3 py-1 rounded-full text-pink-500 text-sm font-bold">#نوم</div>
-                </div>
-                <div class="text-center">
-                    <h3 class="text-xl font-bold text-pink-500">لابوبو النعسان</h3>
-                    <p class="text-gray-400">وقت القيلولة</p>
-                </div>
-            </div>
-
-            <!-- Card 6 -->
-            <div class="labubu-card bg-white p-4 rounded-3xl border-2 border-pink-100">
-                <div class="relative overflow-hidden rounded-2xl h-64 mb-4">
-                    <img src="https://placehold.co/400x500/a18cd1/fbc2eb?text=Labubu+6" alt="Labubu" class="w-full h-full object-cover wiggle">
-                    <div class="absolute top-2 right-2 bg-white/80 px-3 py-1 rounded-full text-pink-500 text-sm font-bold">#أصدقاء</div>
-                </div>
-                <div class="text-center">
-                    <h3 class="text-xl font-bold text-pink-500">أصدقاء لابوبو</h3>
-                    <p class="text-gray-400">دائماً معاً</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Fun Facts Section -->
-    <section class="bg-white py-16 mb-12">
-        <div class="container mx-auto px-4">
-            <div class="bg-pink-50 rounded-3xl p-8 border-4 border-dashed border-pink-200 text-center relative overflow-hidden">
-                <div class="absolute -left-10 -top-10 text-9xl opacity-10 rotate-12">🐻</div>
-                <div class="absolute -right-10 -bottom-10 text-9xl opacity-10 -rotate-12">💖</div>
-                
-                <h3 class="text-3xl font-bold text-pink-600 mb-6">هل تعلم؟</h3>
-                <p class="text-xl text-gray-600 leading-relaxed max-w-2xl mx-auto">
-                    لابوبو هو جزء من "The Monsters" التي أنشأها الفنان Kasing Lung. 
-                    إنه يمتلك 9 أسنان حادة لكنه طيب القلب جداً ويحب مساعدة الآخرين!
-                    وهو يعيش مغامرات لا تنتهي.
-                </p>
-                <div class="mt-8 flex justify-center gap-4 text-4xl">
-                    <span class="animate-bounce" style="animation-delay: 0.1s">🍬</span>
-                    <span class="animate-bounce" style="animation-delay: 0.2s">🍭</span>
-                    <span class="animate-bounce" style="animation-delay: 0.3s">🎀</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-pink-500 text-white py-8 text-center border-t-8 border-pink-300">
-        <div class="container mx-auto px-4">
-            <h2 class="text-3xl font-bold mb-4">لابوبو للأبد!</h2>
-            <div class="flex justify-center gap-6 text-2xl mb-6">
-                <a href="#" class="hover:scale-125 transition">📷</a>
-                <a href="#" class="hover:scale-125 transition">🐦</a>
-                <a href="#" class="hover:scale-125 transition">🎵</a>
-            </div>
-            <p class="font-medium opacity-80">تم التصميم بكل حب 💖 لعشاق لابوبو</p>
-        </div>
-    </footer>
-
-    <!-- Scripts -->
     <script>
-        // Create Floating Background Hearts
-        function createBackgroundHearts() {
-            const container = document.getElementById('heartBg');
-            const hearts = ['💖', '💕', '💗', '💓', '🌸', '🐻'];
-            
-            setInterval(() => {
-                const heart = document.createElement('div');
-                heart.classList.add('heart-particle');
-                heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
-                
-                // Randomize position and size
-                heart.style.left = Math.random() * 100 + 'vw';
-                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
-                heart.style.animationDuration = (Math.random() * 5 + 10) + 's';
-                
-                container.appendChild(heart);
-                
-                // Cleanup
-                setTimeout(() => {
-                    heart.remove();
-                }, 15000);
-            }, 500);
-        }
-
-        // Click effect
+        // تأثير القلوب عند الضغط
         document.addEventListener('click', function(e) {
-            const heart = document.createElement('div');
-            heart.classList.add('click-heart');
-            heart.innerText = '💖';
-            heart.style.left = e.pageX + 'px';
-            heart.style.top = e.pageY + 'px';
-            
-            document.body.appendChild(heart);
-            
-            setTimeout(() => {
-                heart.remove();
-            }, 1000);
+            if(e.target.tagName !== 'BUTTON') { // تجنب التداخل مع الأزرار
+                spawnHeart(e.pageX, e.pageY);
+            }
         });
 
-        // Simple alert
-        function showAlert() {
-            // Create a custom modal instead of alert for better visuals
+        function spawnHeart(x, y) {
+            const container = document.getElementById('mainWrapper');
+            const heart = document.createElement('div');
+            heart.className = 'click-heart';
+            const icons = ['💖', '💕', '💗', '💓', '✨', '🌸', '🧸', '🍭', '🍓', '🎀'];
+            heart.innerText = icons[Math.floor(Math.random() * icons.length)];
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), 800);
+        }
+
+        // تأثير خاص عند الضغط على الزر
+        function showHamsLove() {
+            // انفجار قلوب في المنتصف
+            for(let i=0; i<25; i++) {
+                setTimeout(() => {
+                    spawnHeart(window.innerWidth/2 + (Math.random()*300 - 150), window.innerHeight/2 + (Math.random()*300 - 150));
+                }, i * 40);
+            }
+
             const modal = document.createElement('div');
             modal.style.cssText = `
-                position: fixed;
-                top: 50%;
-                left: 50%;
-                transform: translate(-50%, -50%);
-                background: white;
-                padding: 30px;
-                border-radius: 20px;
-                box-shadow: 0 0 50px rgba(236, 72, 153, 0.5);
-                text-align: center;
-                z-index: 10000;
-                border: 4px solid #f687b3;
-                animation: popUp 0.3s ease-out;
+                position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+                background: white; padding: 35px; border-radius: 40px;
+                box-shadow: 0 20px 60px rgba(236,72,153,0.4); z-index: 10001;
+                text-align: center; width: 90%; max-width: 350px; 
+                border: 6px solid #fbcfe8; animation: modalIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             `;
             modal.innerHTML = `
-                <div style="font-size: 50px; margin-bottom: 10px;">🐻💖</div>
-                <h3 style="color: #db2777; font-size: 24px; font-weight: bold; margin-bottom: 10px;">شكراً لحبك لابوبو!</h3>
-                <p style="color: #666; margin-bottom: 20px;">لابوبو يحبك أيضاً!</p>
-                <button onclick="this.parentElement.remove()" style="background: #ec4899; color: white; border: none; padding: 10px 20px; border-radius: 10px; font-weight: bold; cursor: pointer;">إغلاق</button>
+                <div style="font-size: 60px; margin-bottom: 10px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));">🐻❤️</div>
+                <h2 style="color:#db2777; font-weight:900; font-size:26px; margin-bottom:10px; letter-spacing:-0.5px;">حتى أنا أحبك يا همس!</h2>
+                <p style="color:#6b7280; line-height:1.6; font-size:16px; font-weight:500;">لابوبو سعيد جداً لأنكِ صديقته المقربة.. <br> بأسنان التسعة يبتسم لكِ الآن! 🦷✨</p>
+                <button onclick="this.parentElement.remove()" style="margin-top:25px; background:linear-gradient(to right, #f472b6, #db2777); color:white; padding:14px 20px; border-radius:22px; font-weight:bold; border:none; width:100%; cursor:pointer; box-shadow: 0 4px 15px rgba(219,39,119,0.3); border-bottom: 4px solid #9d174d;">أحبك لابوبو! 🌸</button>
             `;
             document.body.appendChild(modal);
         }
 
-        // Initialize
-        createBackgroundHearts();
+        // تأثير الظهور عند التمرير
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+
+        const style = document.createElement('style');
+        style.innerHTML = `@keyframes modalIn { from { transform: translate(-50%, -20%) scale(0.6); opacity: 0; } to { transform: translate(-50%, -50%) scale(1); opacity: 1; } }`;
+        document.head.appendChild(style);
+
+        // جزيئات الخلفية المتطايرة
+        function createParticles() {
+            const bg = document.getElementById('heartBg');
+            const icons = ['🌸', '💗', '✨', '🎀', '🦷', '🧸', '🍭'];
+            setInterval(() => {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.innerText = icons[Math.floor(Math.random() * icons.length)];
+                p.style.left = Math.random() * 100 + 'vw';
+                p.style.fontSize = (Math.random() * 12 + 18) + 'px';
+                p.style.animationDuration = (Math.random() * 6 + 6) + 's';
+                bg.appendChild(p);
+                setTimeout(() => p.remove(), 10000);
+            }, 1400);
+        }
+
+        createParticles();
+        // تشغيل الظهور الأول للقسم الظاهر
+        window.onload = reveal;
     </script>
 </body>
 </html>
