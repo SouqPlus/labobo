@@ -3,343 +3,459 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>لابوبو | Labubu World</title>
-    <!-- Tailwind CSS -->
+    <title>Azouz & Hams</title>
+    <!-- الخطوط -->
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;800&family=Readex+Pro:wght@300;500;700&display=swap" rel="stylesheet">
+    <!-- الأيقونات -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- التايلويند -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Baloo Bhaijaan 2 -->
-    <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <style>
-        body {
-            font-family: 'Baloo Bhaijaan 2', cursive;
-            background: linear-gradient(135deg, #fff5f8 0%, #ffe4ec 100%);
-            min-height: 100vh;
-            overflow-x: hidden;
-            width: 100%;
-            position: relative;
-            -webkit-tap-highlight-color: transparent;
-            touch-action: manipulation;
-        }
-
-        /* تحسين وضوح الصور ومنع التغبيش */
-        img {
-            image-rendering: -webkit-optimize-contrast;
-            image-rendering: crisp-edges;
-            object-fit: cover;
-            width: 100%;
-            height: 100%;
-            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        /* تأثير القلوب عند الضغط */
-        .click-heart {
-            position: absolute;
-            pointer-events: none;
-            z-index: 9999;
-            font-size: 32px;
-            animation: heartPop 0.8s ease-out forwards;
-            user-select: none;
-        }
-
-        @keyframes heartPop {
-            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
-            100% { transform: translate(-50%, -180%) scale(1.8) rotate(20deg); opacity: 0; }
-        }
-
-        /* خلفية القلوب والنجوم المتطايرة */
-        .heart-bg {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            pointer-events: none;
-            z-index: 0;
-        }
-        .particle {
-            position: absolute;
-            bottom: -20px;
-            animation: floatUp 10s linear infinite;
-            opacity: 0.5;
-        }
-        @keyframes floatUp {
-            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
-            10% { opacity: 0.8; }
-            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
-        }
-
-        /* حركة الويجل اللطيفة */
-        .wiggle {
-            transition: transform 0.3s ease;
-        }
-        .wiggle:active, .wiggle:hover {
-            animation: wiggleAnim 0.5s ease-in-out infinite;
-        }
-        @keyframes wiggleAnim {
-            0%, 100% { transform: rotate(-3deg) scale(1.02); }
-            50% { transform: rotate(3deg) scale(1.02); }
-        }
-
-        /* إطار الصور الكيوت المطور */
-        .cute-border {
-            border: 3px dashed #f472b6;
-            border-radius: 24px;
-            padding: 6px;
-            background: white;
-            overflow: hidden;
-            display: flex;
-            aspect-ratio: 1 / 1.1;
-            box-shadow: 0 8px 20px rgba(244, 114, 182, 0.15);
-            transition: all 0.3s ease;
-        }
-        
-        .cute-border:hover {
-            border-style: solid;
-            transform: translateY(-5px);
-            box-shadow: 0 12px 25px rgba(244, 114, 182, 0.25);
-        }
-
-        .marquee-container {
-            background: linear-gradient(90deg, #f472b6, #ec4899);
-            box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
-        }
-
-        .marquee-content {
-            display: inline-block;
-            animation: scrollText 20s linear infinite;
-        }
-        @keyframes scrollText {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(100%); }
-        }
-
-        .pulse-soft {
-            animation: pulse 2s infinite;
-        }
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.08); }
-        }
-
-        /* تأثير الظهور التدريجي عند التمرير */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s ease-out;
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* لمسة جمالية للبطاقات */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(10px);
-            border: 2px solid rgba(255, 255, 255, 0.5);
-        }
-    </style>
-</head>
-<body class="text-gray-800">
-
-    <div class="main-wrapper" id="mainWrapper">
-        <div class="heart-bg" id="heartBg"></div>
-
-        <!-- Navigation -->
-        <nav class="sticky top-0 z-50 bg-white/70 backdrop-blur-lg shadow-sm border-b-2 border-pink-100">
-            <div class="container mx-auto px-4 py-3 flex justify-between items-center">
-                <div class="text-2xl font-black text-pink-500 flex items-center gap-2 pulse-soft tracking-wider">
-                    <span class="text-3xl">🎀</span> لابوبو
-                </div>
-                <button onclick="showHamsLove()" class="bg-gradient-to-r from-pink-400 to-pink-600 text-white px-6 py-2 rounded-2xl font-bold shadow-lg active:scale-90 transition-all text-xs sm:text-sm border-b-4 border-pink-700">
-                    أحب لابوبو!
-                </button>
-            </div>
-        </nav>
-
-        <!-- Hero Section -->
-        <header class="relative pt-12 pb-10 px-4 text-center overflow-hidden">
-            <div class="inline-block relative mb-6">
-                <div class="absolute -top-6 -right-6 text-5xl animate-bounce drop-shadow-lg">👑</div>
-                <div class="absolute -bottom-4 -left-6 text-4xl animate-pulse">✨</div>
-                <div class="cute-border shadow-2xl w-44 h-44 mx-auto transform rotate-3 hover:rotate-0 transition-transform">
-                    <img src="https://i.postimg.cc/PLzV7q4F/labubu.jpg" 
-                         alt="" 
-                         class="rounded-[18px]">
-                </div>
-            </div>
-            <h1 class="text-5xl font-black text-pink-500 mb-2 drop-shadow-sm">عالم لابوبو</h1>
-            <p class="text-lg text-pink-400 font-semibold mb-6 px-4">مملكة الوحوش الأكثر لطافة في العالم 🐻💕</p>
-        </header>
-
-        <!-- Marquee -->
-        <div class="marquee-container text-white py-3 overflow-hidden mb-10 transform -rotate-1">
-            <div class="whitespace-nowrap">
-                <div class="marquee-content text-lg font-bold">
-                     🌸 لابوبو يحب همس 💖 عنده 9 أسنان حادة لكنه ألطف وحش 🦷✨ LABUBU IS SO CUTE 🐻🎀 يا جمال لابوبو 🍭 🌸 لابوبو يحب همس 💖 عنده 9 أسنان حادة لكنه ألطف وحش 🦷✨ LABUBU IS SO CUTE 🐻🎀 يا جمال لابوبو 🍭
-                </div>
-            </div>
-        </div>
-
-        <!-- Facts Section -->
-        <section class="container mx-auto px-4 mb-14 reveal">
-            <div class="glass-card p-8 rounded-[40px] border-4 border-white shadow-xl relative overflow-hidden">
-                <div class="absolute -top-4 -left-4 p-2 opacity-10 text-8xl">🎀</div>
-                <div class="absolute bottom-0 right-0 p-2 opacity-10 text-8xl rotate-12">🦷</div>
-                
-                <h2 class="text-2xl font-black text-pink-600 mb-6 flex items-center gap-3">
-                    <span class="bg-pink-200 p-2 rounded-full">💡</span> حقائق عن لابوبو
-                </h2>
-                
-                <div class="grid gap-4">
-                    <div class="flex items-start gap-4 bg-white/50 p-4 rounded-2xl border-2 border-pink-50 shadow-sm">
-                        <span class="text-2xl">🦷</span>
-                        <p class="text-gray-700 leading-relaxed">لابوبو يتميز بوجود <strong class="text-pink-500 text-xl mx-1">9 أسنان</strong> بارزة تجعله يبتسم بشكل مضحك ولطيف في آن واحد!</p>
-                    </div>
-                    <div class="flex items-start gap-4 bg-white/50 p-4 rounded-2xl border-2 border-pink-50 shadow-sm">
-                        <span class="text-2xl">☁️</span>
-                        <p class="text-gray-700 leading-relaxed">على الرغم من أسنانه الحادة، إلا أنه يمتلك <strong class="text-pink-500">شخصية بريئة</strong> جداً ويحب مساعدة الجميع.</p>
-                    </div>
-                    <div class="flex items-start gap-4 bg-white/50 p-4 rounded-2xl border-2 border-pink-50 shadow-sm">
-                        <span class="text-2xl">👂</span>
-                        <p class="text-gray-700 leading-relaxed">أذناه الطويلتان والمخملية هي أكثر ما يميزه ويجعله يشبه الأرنب الوحش الكيوت.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Gallery -->
-        <section class="container mx-auto px-4 mb-16 reveal">
-            <div class="flex items-center justify-center gap-4 mb-8">
-                <div class="h-1 w-12 bg-pink-300 rounded-full"></div>
-                <h2 class="text-3xl font-black text-pink-600">معرض الجمال</h2>
-                <div class="h-1 w-12 bg-pink-300 rounded-full"></div>
-            </div>
-            
-            <div class="grid grid-cols-2 gap-4 sm:gap-6">
-                <!-- Card 1 -->
-                <div class="cute-border wiggle shadow-lg group">
-                    <img src="https://i.postimg.cc/PLzV7q4F/labubu.jpg" class="rounded-[15px] group-hover:scale-110" alt="">
-                </div>
-                <!-- Card 2 -->
-                <div class="cute-border wiggle shadow-lg group">
-                    <img src="https://i.postimg.cc/xJfpVSx6/labubu.jpg" class="rounded-[15px] group-hover:scale-110" alt="">
-                </div>
-                <!-- Card 3 -->
-                <div class="cute-border wiggle shadow-lg group">
-                    <img src="https://i.postimg.cc/0MkX1qWL/LOL.jpg" class="rounded-[15px] group-hover:scale-110" alt="">
-                </div>
-                <!-- Card 4 -->
-                <div class="cute-border wiggle shadow-lg group">
-                    <img src="https://i.postimg.cc/LY9QFMCb/tnzyl-(2).jpg" class="rounded-[15px] group-hover:scale-110" alt="">
-                </div>
-                <!-- Card 5 -->
-                <div class="cute-border wiggle shadow-lg group">
-                    <img src="https://i.postimg.cc/yg1pCzQr/tnzyl-(3).jpg" class="rounded-[15px] group-hover:scale-110" alt="">
-                </div>
-                <!-- Card 6 -->
-                <div class="cute-border wiggle shadow-lg group">
-                    <img src="https://i.postimg.cc/7GHtryst/tnzyl-(4).jpg" class="rounded-[15px] group-hover:scale-110" alt="">
-                </div>
-            </div>
-        </section>
-
-        <!-- Decorative Divider -->
-        <div class="flex justify-center gap-2 mb-10 animate-bounce">
-            <span class="text-pink-300 text-2xl">🌸</span>
-            <span class="text-pink-400 text-2xl">🌸</span>
-            <span class="text-pink-300 text-2xl">🌸</span>
-        </div>
-
-        <!-- Footer -->
-        <footer class="bg-gradient-to-b from-pink-400 to-pink-600 text-white py-12 text-center rounded-t-[50px] shadow-2xl relative">
-            <div class="absolute top-4 left-1/2 -translate-x-1/2 text-4xl opacity-50">✨</div>
-            <div class="text-4xl mb-4">💖 🐻 💖</div>
-            <p class="font-black text-xl mb-2 tracking-wide">أجمل موقع لمحبي لابوبو</p>
-            <p class="text-pink-100 text-sm opacity-80">صنع بكل حب لعالم لابوبو السحري 2024</p>
-        </footer>
-    </div>
+    <!-- الكونفيتي -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
     <script>
-        // تأثير القلوب عند الضغط
-        document.addEventListener('click', function(e) {
-            if(e.target.tagName !== 'BUTTON') { // تجنب التداخل مع الأزرار
-                spawnHeart(e.pageX, e.pageY);
-            }
-        });
-
-        function spawnHeart(x, y) {
-            const container = document.getElementById('mainWrapper');
-            const heart = document.createElement('div');
-            heart.className = 'click-heart';
-            const icons = ['💖', '💕', '💗', '💓', '✨', '🌸', '🧸', '🍭', '🍓', '🎀'];
-            heart.innerText = icons[Math.floor(Math.random() * icons.length)];
-            heart.style.left = x + 'px';
-            heart.style.top = y + 'px';
-            container.appendChild(heart);
-            setTimeout(() => heart.remove(), 800);
-        }
-
-        // تأثير خاص عند الضغط على الزر
-        function showHamsLove() {
-            // انفجار قلوب في المنتصف
-            for(let i=0; i<25; i++) {
-                setTimeout(() => {
-                    spawnHeart(window.innerWidth/2 + (Math.random()*300 - 150), window.innerHeight/2 + (Math.random()*300 - 150));
-                }, i * 40);
-            }
-
-            const modal = document.createElement('div');
-            modal.style.cssText = `
-                position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
-                background: white; padding: 35px; border-radius: 40px;
-                box-shadow: 0 20px 60px rgba(236,72,153,0.4); z-index: 10001;
-                text-align: center; width: 90%; max-width: 350px; 
-                border: 6px solid #fbcfe8; animation: modalIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            `;
-            modal.innerHTML = `
-                <div style="font-size: 60px; margin-bottom: 10px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));">🐻❤️</div>
-                <h2 style="color:#db2777; font-weight:900; font-size:26px; margin-bottom:10px; letter-spacing:-0.5px;">حتى أنا أحبك يا همس!</h2>
-                <p style="color:#6b7280; line-height:1.6; font-size:16px; font-weight:500;">لابوبو سعيد جداً لأنكِ صديقته المقربة.. <br> بأسنان التسعة يبتسم لكِ الآن! 🦷✨</p>
-                <button onclick="this.parentElement.remove()" style="margin-top:25px; background:linear-gradient(to right, #f472b6, #db2777); color:white; padding:14px 20px; border-radius:22px; font-weight:bold; border:none; width:100%; cursor:pointer; box-shadow: 0 4px 15px rgba(219,39,119,0.3); border-bottom: 4px solid #9d174d;">أحبك لابوبو! 🌸</button>
-            `;
-            document.body.appendChild(modal);
-        }
-
-        // تأثير الظهور عند التمرير
-        function reveal() {
-            var reveals = document.querySelectorAll(".reveal");
-            for (var i = 0; i < reveals.length; i++) {
-                var windowHeight = window.innerHeight;
-                var elementTop = reveals[i].getBoundingClientRect().top;
-                var elementVisible = 150;
-                if (elementTop < windowHeight - elementVisible) {
-                    reveals[i].classList.add("active");
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#ff9a9e',
+                        'secondary': '#fecfef',
+                        'accent': '#a18cd1',
+                        'text-dark': '#4a1d46'
+                    },
+                    fontFamily: {
+                        'cute': ['"Baloo Bhaijaan 2"', 'cursive'],
+                        'body': ['"Readex Pro"', 'sans-serif'],
+                    }
                 }
             }
         }
-        window.addEventListener("scroll", reveal);
+    </script>
 
-        const style = document.createElement('style');
-        style.innerHTML = `@keyframes modalIn { from { transform: translate(-50%, -20%) scale(0.6); opacity: 0; } to { transform: translate(-50%, -50%) scale(1); opacity: 1; } }`;
-        document.head.appendChild(style);
-
-        // جزيئات الخلفية المتطايرة
-        function createParticles() {
-            const bg = document.getElementById('heartBg');
-            const icons = ['🌸', '💗', '✨', '🎀', '🦷', '🧸', '🍭'];
-            setInterval(() => {
-                const p = document.createElement('div');
-                p.className = 'particle';
-                p.innerText = icons[Math.floor(Math.random() * icons.length)];
-                p.style.left = Math.random() * 100 + 'vw';
-                p.style.fontSize = (Math.random() * 12 + 18) + 'px';
-                p.style.animationDuration = (Math.random() * 6 + 6) + 's';
-                bg.appendChild(p);
-                setTimeout(() => p.remove(), 10000);
-            }, 1400);
+    <style>
+        body {
+            background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fad0c4, #a18cd1);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Readex Pro', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+            position: relative;
         }
 
-        createParticles();
-        // تشغيل الظهور الأول للقسم الظاهر
-        window.onload = reveal;
+        /* تأثير القلوب المتساقطة */
+        .heart {
+            position: absolute;
+            top: -10%;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 1.5rem;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* حاوية الموقع الرئيسية */
+        .glass-container {
+            background: transparent;
+            border-radius: 40px;
+            width: 95%;
+            max-width: 500px;
+            height: 92vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* خانات الفعاليات المستقلة - كروت منفصلة */
+        .event-card {
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 28px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            width: 100%;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .btn-fancy {
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .animate-pop { 
+            animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+        }
+        
+        @keyframes pop {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* تنسيق الملصقات (SVG) */
+        .sticker-svg {
+            width: 150px;
+            height: 150px;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+            transition: transform 0.3s ease;
+        }
+        .sticker-svg:hover {
+            transform: scale(1.05) rotate(5deg);
+        }
+
+        h1, h2, h3 { font-family: 'Baloo Bhaijaan 2', cursive; color: #4a1d46; }
+        
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .shake-input { animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both; }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- القلوب المتساقطة -->
+    <div id="hearts-container" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <!-- الحاوية الرئيسية -->
+    <div class="relative z-10 glass-container" id="app-container">
+        
+        <!-- صفحة 1: كلمة السر -->
+        <div id="page-password" class="w-full h-full flex flex-col items-center justify-center space-y-8 animate-pop p-8 bg-white/20 backdrop-blur-xl rounded-[40px]">
+            <!-- ملصق القفل بدلاً من اللابتوب -->
+            <div class="bg-white/30 p-4 rounded-full shadow-lg">
+                <svg class="sticker-svg text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" fill="white" fill-opacity="0.5"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    <circle cx="12" cy="16.5" r="1.5" fill="#ff9a9e" stroke="none"></circle>
+                </svg>
+            </div>
+
+            <h1 class="text-3xl font-bold text-center">كلمة السر؟</h1>
+            
+            <!-- تم تغيير النوع إلى text لتظهر الكلمة بوضوح -->
+            <input type="text" id="password-input" class="w-full py-4 px-6 rounded-2xl bg-white/80 text-center font-bold text-xl outline-none border-2 border-transparent focus:border-primary transition-all" placeholder="اكتبيها هنا...">
+            
+            <p id="password-error" class="h-4 text-red-500 text-lg font-bold opacity-0 transition-opacity duration-300"></p>
+            
+            <button onclick="checkPassword()" class="w-full py-4 rounded-2xl btn-fancy font-bold text-xl shadow-lg active:scale-95">دخول</button>
+        </div>
+
+        <!-- صفحة 2: الأسئلة -->
+        <div id="page-questions" class="hidden w-full h-full flex flex-col items-center justify-center space-y-10 animate-pop p-8 bg-white/20 backdrop-blur-xl rounded-[40px]">
+            <!-- حاوية الملصق المتغير -->
+            <div id="sticker-container" class="w-56 h-56 flex items-center justify-center overflow-visible">
+                <!-- سيتم وضع الـ SVG هنا بواسطة الجافاسكربت -->
+            </div>
+            
+            <div class="w-full text-center space-y-6">
+                <h2 id="q-text" class="text-2xl font-bold leading-relaxed">هل انتي همس؟</h2>
+                <div id="q-buttons" class="flex justify-center gap-4 relative h-16 items-center">
+                    <button onclick="handleYes()" class="flex-1 bg-white/80 text-green-500 font-bold py-4 rounded-2xl shadow-sm active:scale-90 border-b-4 border-green-200">نعم</button>
+                    <button id="btn-no" onclick="handleNo()" class="flex-1 bg-white/80 text-red-400 font-bold py-4 rounded-2xl shadow-sm border-b-4 border-red-200">لا</button>
+                </div>
+                <p id="q-msg" class="text-md font-bold text-red-500 min-h-[24px] transition-opacity duration-300 opacity-0"></p>
+                <button id="final-next" onclick="goToMain()" class="hidden w-full bg-accent text-white font-bold py-4 rounded-2xl shadow-xl text-lg animate-bounce">استمرار للأحلى ✨</button>
+            </div>
+        </div>
+
+        <!-- صفحة 3: الرئيسية -->
+        <div id="page-main" class="hidden w-full h-full flex flex-col overflow-y-auto no-scrollbar py-6">
+            
+            <!-- الهيدر -->
+            <div class="event-card !bg-white/40 flex items-center justify-between !mb-6">
+                <h2 class="text-2xl font-bold">ارحبي يا <span id="changing-title" class="text-primary font-cute text-3xl">عمري</span></h2>
+                <div class="bg-white p-1 rounded-full shadow-md">
+                     <svg class="w-12 h-12 text-primary" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                     </svg>
+                </div>
+            </div>
+
+            <!-- الكروت -->
+            
+            <!-- كرت 1: إحراق المادة -->
+            <div class="event-card animate-pop">
+                <h3 class="font-bold text-lg flex items-center gap-3 mb-4">
+                    <span class="p-2 bg-red-100/50 rounded-xl"><i class="fa-solid fa-fire text-red-500"></i></span>
+                    إحراق المادة الغثيثة
+                </h3>
+                <div class="flex gap-2">
+                    <input type="text" id="burn-input" placeholder="وش المادة اللي قاهرتك؟" class="flex-1 px-4 py-3 rounded-xl bg-white/50 focus:bg-white outline-none border-none text-sm">
+                    <button onclick="burnSubject()" class="bg-red-400 text-white px-5 rounded-xl shadow-md active:scale-90">
+                        <i class="fa-solid fa-bomb"></i>
+                    </button>
+                </div>
+                <div id="burn-container" class="hidden text-center mt-3 animate-pop">
+                    <p id="burn-result" class="font-bold text-red-600 text-md"></p>
+                </div>
+            </div>
+
+            <!-- كرت 2: أجمل ذكرى -->
+            <div class="event-card animate-pop" style="animation-delay: 0.1s">
+                <h3 class="font-bold text-lg flex items-center gap-3 mb-4">
+                    <span class="p-2 bg-purple-100/50 rounded-xl"><i class="fa-solid fa-star text-purple-500"></i></span>
+                    أجمل ذكرى
+                </h3>
+                <div class="bg-white/30 p-4 rounded-xl text-xs text-gray-700 border-r-4 border-purple-400 italic mb-4">
+                    "أول مرة سمعت صوتك حرفياً ذبت ذوبان.. 🫠💜"
+                </div>
+                <textarea id="memory-input" rows="2" placeholder="اكتبي شي صار بينا ما تنسينه.." class="w-full px-4 py-3 rounded-xl bg-white/50 focus:bg-white outline-none resize-none border-none text-sm mb-3"></textarea>
+                <button onclick="saveMemory()" id="save-btn" class="w-full py-3 bg-purple-400 text-white rounded-xl font-bold text-sm shadow-md active:scale-95">حفظ للذكرى</button>
+            </div>
+
+            <!-- كرت 3: العشوائيات -->
+            <div class="event-card animate-pop cursor-pointer text-center" style="animation-delay: 0.2s" onclick="showRandom()">
+                <h3 class="font-bold text-gray-500 text-xs mb-2">عشوائيات</h3>
+                <p id="random-text" class="text-lg font-cute text-text-dark font-bold min-h-[50px] flex items-center justify-center">
+                    اضغطي هنا عشان تشوفي كلامي لك ✨
+                </p>
+            </div>
+
+            <!-- زر المقلب -->
+            <div class="px-2">
+                <button onclick="startPrank()" class="w-full py-5 bg-white/30 border-2 border-white/40 text-gray-600 font-bold rounded-3xl shadow-sm flex items-center justify-center gap-3 mb-10">
+                    <i class="fa-solid fa-shield-halved text-lg"></i>
+                    إعدادات النظام - خاص بعزوز
+                </button>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- شاشة الخدعة -->
+    <div id="prank-screen" class="fixed inset-0 bg-black z-50 hidden flex-col items-center justify-center p-8 text-center">
+        <div id="terminal-code" class="text-green-500 font-mono text-sm text-left w-full max-w-sm mb-10 space-y-2"></div>
+        <div id="prank-result" class="hidden space-y-8 animate-pop">
+            <h1 class="text-white text-6xl font-cute font-bold">لعبت عليك يا هبلة 🤪</h1>
+            <div class="text-6xl font-cute font-bold text-pink-400 animate-pulse">امواح</div>
+            <p class="text-yellow-400 text-3xl font-bold">أمزح لا تضربيني</p>
+            <button onclick="closePrank()" class="bg-white text-black px-14 py-4 rounded-full font-bold text-xl shadow-2xl active:scale-90 mt-6">رجوع للموقع ❤️</button>
+        </div>
+    </div>
+
+    <script>
+        // دالة إنشاء القلوب الخلفية
+        function createHearts() {
+            const container = document.getElementById('hearts-container');
+            const icons = ['❤️', '💖', '✨', '🌸'];
+            setInterval(() => {
+                const h = document.createElement('div');
+                h.className = 'heart';
+                h.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+                h.style.left = Math.random() * 100 + 'vw';
+                h.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                container.appendChild(h);
+                setTimeout(() => h.remove(), 6000);
+            }, 400);
+        }
+        createHearts();
+
+        // ----------------------------------------------------
+        // ملصقات الـ SVG (تعريفها كنصوص لإضافتها ديناميكياً)
+        // ----------------------------------------------------
+        
+        // ملصق السؤال الأول: فتاة تفكر / علامة استفهام
+        const stickerQuestion = `
+        <svg class="sticker-svg text-purple-500 animate-pop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" stroke="#a18cd1" fill="white" fill-opacity="0.8"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" stroke="#a18cd1" stroke-width="2.5"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17" stroke="#a18cd1" stroke-width="3"></line>
+        </svg>`;
+
+        // ملصق السؤال الثاني: وجه خجول / عيون قلوب
+        const stickerShy = `
+        <svg class="sticker-svg text-primary animate-pop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" stroke="#ff9a9e" fill="white"></circle>
+            <path d="M8 14s1.5 2 4 2 4-2 4-2" stroke="#ff9a9e"></path>
+            <line x1="9" y1="9" x2="9.01" y2="9" stroke-width="3" stroke="#ff9a9e"></line>
+            <line x1="15" y1="9" x2="15.01" y2="9" stroke-width="3" stroke="#ff9a9e"></line>
+            <path d="M16.5 14.5a2 2 0 0 1 1.8 1.8" stroke="#fecfef"></path>
+            <path d="M5.7 16.3a2 2 0 0 1 1.8-1.8" stroke="#fecfef"></path>
+        </svg>`;
+
+        // ملصق الحب النهائي
+        const stickerLove = `
+        <svg class="sticker-svg text-red-500 animate-pop" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+        </svg>`;
+
+
+        // إعداد البداية للأسئلة
+        let step = 1;
+        document.getElementById('sticker-container').innerHTML = stickerQuestion;
+
+
+        // التحقق من كلمة السر
+        function checkPassword() {
+            const input = document.getElementById('password-input');
+            const err = document.getElementById('password-error');
+            
+            // كلمة السر المطلوبة
+            if (input.value.trim() === 'احبك') {
+                confetti({ particleCount: 150, spread: 80 });
+                document.getElementById('page-password').classList.add('hidden');
+                document.getElementById('page-questions').classList.remove('hidden');
+            } else {
+                // منطق الخطأ الجديد
+                err.textContent = "جاوبي بصدق يا همس";
+                err.style.opacity = '1';
+                
+                // اهتزاز الحقل
+                input.classList.add('shake-input');
+                setTimeout(() => input.classList.remove('shake-input'), 500);
+
+                // إخفاء الرسالة بعد ثانيتين
+                setTimeout(() => {
+                    err.style.opacity = '0';
+                }, 2000);
+            }
+        }
+
+        function handleYes() {
+            if (step === 1) {
+                step = 2;
+                document.getElementById('q-text').textContent = "اشتقتي لي؟ 👀";
+                // تغيير الملصق ليخدم السؤال
+                document.getElementById('sticker-container').innerHTML = stickerShy;
+                
+            } else if (step === 2) {
+                step = 3;
+                document.getElementById('q-text').textContent = "طيب تحبيني؟ اعترفي! 🎤";
+                // تغيير الملصق
+                document.getElementById('sticker-container').innerHTML = stickerLove;
+                
+            } else {
+                // النهاية
+                document.getElementById('q-buttons').classList.add('hidden');
+                document.getElementById('q-text').innerHTML = "أدري إنك تحبيني <br> <span class='text-primary text-4xl mt-2 block font-cute'>يا أحلى همس 😜❤️</span>";
+                document.getElementById('final-next').classList.remove('hidden');
+                confetti({ particleCount: 200 });
+            }
+        }
+
+        function handleNo() {
+            const btn = document.getElementById('btn-no');
+            const msg = document.getElementById('q-msg');
+            
+            if (step >= 2) {
+                // زر يهرب
+                btn.style.position = 'absolute';
+                btn.style.left = Math.random() * 80 + '%';
+                btn.style.top = Math.random() * 80 + '%';
+            } else {
+                // رسالة الخطأ في صفحة السؤال
+                msg.textContent = "جاوبي بصدق يا همس 🤨";
+                msg.style.opacity = '1';
+                setTimeout(() => {
+                    msg.style.opacity = '0';
+                }, 2000);
+            }
+        }
+
+        function goToMain() {
+            document.getElementById('page-questions').classList.add('hidden');
+            document.getElementById('page-main').classList.remove('hidden');
+        }
+
+        // باقي وظائف التطبيق كما هي
+        function burnSubject() {
+            const input = document.getElementById('burn-input');
+            const res = document.getElementById('burn-result');
+            if(!input.value.trim()) return;
+            res.textContent = `تم الحرق! ${input.value} راحت في ستين داهية 🔥👋`;
+            document.getElementById('burn-container').classList.remove('hidden');
+            input.value = "";
+            setTimeout(() => document.getElementById('burn-container').classList.add('hidden'), 5000);
+        }
+
+        const randoms = ["تدرين إنك أحلى شي صار بحياتي 🌍", "هل تعلمين إنك أجمل شي في الكون ✨", "عندك لدغة تجنن للأسف 🐍😂", "أموت في كل شي فيك ❤️‍🔥", "تدرين إنك ملاك وحلوة وكيوت ودلوعه 🥺", "انتي كيكة حياتي 🍰", "ضحكتك تسوى الدنيا وما فيها 🌸"];
+        function showRandom() {
+            const el = document.getElementById('random-text');
+            el.style.opacity = '0';
+            setTimeout(() => {
+                el.textContent = randoms[Math.floor(Math.random() * randoms.length)];
+                el.style.opacity = '1';
+            }, 300);
+        }
+
+        function saveMemory() {
+            const btn = document.getElementById('save-btn');
+            if(!document.getElementById('memory-input').value.trim()) return;
+            btn.textContent = "انحفظت في القلب للأبد 🔒❤️";
+            btn.classList.replace('bg-purple-400', 'bg-green-500');
+            document.getElementById('memory-input').value = "";
+            setTimeout(() => {
+                btn.textContent = "حفظ للذكرى";
+                btn.classList.replace('bg-green-500', 'bg-purple-400');
+            }, 3000);
+        }
+
+        const titles = ["قلبي", "أميرتي", "حياتي", "روحي", "دلوعه"];
+        let tIdx = 0;
+        setInterval(() => {
+            const el = document.getElementById('changing-title');
+            if(el) {
+                el.style.opacity = '0';
+                setTimeout(() => {
+                    tIdx = (tIdx + 1) % titles.length;
+                    el.textContent = titles[tIdx];
+                    el.style.opacity = '1';
+                }, 300);
+            }
+        }, 3000);
+
+        function startPrank() {
+            const screen = document.getElementById('prank-screen');
+            const term = document.getElementById('terminal-code');
+            const res = document.getElementById('prank-result');
+            screen.classList.replace('hidden', 'flex');
+            const lines = ["> INITIALIZING...", "> BREACHING...", "> DELETING...", "> ERROR: HAMS_IS_TOO_CUTE", "> 3... 2... 1...", "> HAHA!"];
+            let i = 0;
+            const interval = setInterval(() => {
+                if(i < lines.length) {
+                    const p = document.createElement('p');
+                    p.textContent = lines[i++];
+                    term.appendChild(p);
+                } else {
+                    clearInterval(interval);
+                    term.classList.add('hidden');
+                    res.classList.remove('hidden');
+                    confetti({ particleCount: 300 });
+                }
+            }, 500);
+        }
+
+        function closePrank() {
+            document.getElementById('prank-screen').classList.replace('flex', 'hidden');
+            document.getElementById('terminal-code').innerHTML = "";
+            document.getElementById('terminal-code').classList.remove('hidden');
+            document.getElementById('prank-result').classList.add('hidden');
+        }
     </script>
 </body>
 </html>
